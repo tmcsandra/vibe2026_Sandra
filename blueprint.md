@@ -20,6 +20,9 @@ A modern, responsive "Toto Number Generator" application that features a random 
   * Provides a button (with icon) to switch between Day and Night modes.
   * Updates the body class and persists the preference in `localStorage`.
   * Reflects the current theme on initialization.
+* **`PetHealthQA` Web Component:**
+  * Interactive Q&A component for pet health questions.
+  * Uses Shadow DOM for encapsulation and predefined answers for common queries.
 
 ### HTML Structure (`index.html`)
 * Main container for the application.
