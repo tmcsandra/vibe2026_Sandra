@@ -2,39 +2,33 @@
 
 ## Overview
 
-A modern, responsive "Toto Number Generator" application that features a random number generator and a day/night (light/dark) mode toggle. The app is built using framework-less web technologies: HTML, CSS, and JavaScript with Web Components.
+A simple web application built with HTML, CSS, and vanilla JavaScript that provides a Pet Health Q&A tool. The application is built using a Web Component to create an interactive and encapsulated user experience.
 
 ## Project Outline
 
 ### Styles & Design (`style.css`)
-* **Theme Variables:** Defines CSS variables for colors, backgrounds, and shadows for both light and dark modes.
-* **Global Styles:** Centers the application and sets the baseline typography and smooth transitions.
-* **Dark Mode Logic:** Uses a `.dark-mode` class on the `body` or `html` to switch variable values.
+*   Provides basic, clean styling for the application, centering the content and ensuring a responsive layout.
+*   Includes styles for the main heading and general page appearance.
 
-### Features (`main.js`)
-* **`RandomNumber` Web Component:**
-  * Generates 6 unique random numbers (1-45) sorted in ascending order.
-  * Uses Shadow DOM for encapsulation.
-  * Styles are linked to global CSS variables for theme consistency.
-* **`ThemeToggle` Web Component:**
-  * Provides a button (with icon) to switch between Day and Night modes.
-  * Updates the body class and persists the preference in `localStorage`.
-  * Reflects the current theme on initialization.
-* **`PetHealthQA` Web Component:**
-  * Interactive Q&A component for pet health questions.
-  * Uses Shadow DOM for encapsulation and predefined answers for common queries.
+### Features
+
+#### Pet Health Q&A (`pet-health-qa.js`)
+*   **`PetHealthQA` Web Component:**
+    *   Defines a custom element named `<pet-health-qa>`.
+    *   Provides an interactive Q&A interface for pet health questions.
+    *   Includes an input field for users to type questions and a button to submit them.
+    *   Displays answers from a predefined set of common questions.
+    *   Encapsulates its own structure and styles using the Shadow DOM.
 
 ### HTML Structure (`index.html`)
-* Main container for the application.
-* Includes the `<theme-toggle>` for theme switching.
-* Includes the `<random-number>` generator.
+*   The main entry point for the application.
+*   Sets the page title to "Pet Health Q&A".
+*   Includes the `<pet-health-qa>` component in the body.
+*   Links to the necessary stylesheet (`style.css`) and script (`pet-health-qa.js`).
 
-## Current Task: Implement Day/Night Mode
+## Current Task: Refactor to a Single-Purpose Application
 
 ### Plan
-1.  **Update `style.css`:** Define CSS variables for Light and Dark themes.
-2.  **Update `main.js`:**
-    * Create the `<theme-toggle>` Web Component.
-    * Modify `<random-number>` to use CSS variables for its internal styles.
-3.  **Update `index.html`:** Add the `<theme-toggle>` component and improve the layout.
-4.  **Testing:** Verify the theme switch works correctly and persists after page reload.
+1.  **Remove Toto Number Generator:** Delete the `main.js` file containing the `<random-number>` component.
+2.  **Update `index.html`:** Remove the `<random-number>` element and its script link. Update the page title and `<h1>` to focus on the Pet Health Q&A tool.
+3.  **Update `blueprint.md`:** Remove all references to the Toto Number Generator and update the project description to reflect its new single purpose.

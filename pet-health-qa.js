@@ -1,4 +1,3 @@
-
 class PetHealthQA extends HTMLElement {
   constructor() {
     super();
@@ -33,6 +32,9 @@ class PetHealthQA extends HTMLElement {
         width: 400px;
         margin: 2rem auto;
       }
+      h2 {
+        color: #333;
+      }
       input {
         width: 80%;
         padding: 0.5rem;
@@ -61,6 +63,7 @@ class PetHealthQA extends HTMLElement {
         border-radius: 4px;
         width: 80%;
         min-height: 50px;
+        color: #333;
       }
     `;
 
@@ -71,15 +74,16 @@ class PetHealthQA extends HTMLElement {
     wrapper.appendChild(button);
     wrapper.appendChild(answer);
 
+    // Pre-defined Q&A pairs
     const qa_map = {
       "what are the signs of a healthy dog?": "A healthy dog has a shiny coat, clear eyes, clean ears, and a good appetite.",
-      "how often should I walk my dog?": "Most dogs need to be walked at least once a day, but the frequency and duration depend on the breed, age, and energy level.",
+      "how often should i walk my dog?": "Most dogs need to be walked at least once a day, but the frequency and duration depend on the breed, age, and energy level.",
       "what are some common cat illnesses?": "Common cat illnesses include urinary tract infections, dental disease, and skin allergies.",
-      "how can I tell if my cat is in pain?": "Signs of pain in cats can be subtle, but may include hiding, loss of appetite, and changes in behavior.",
+      "how can i tell if my cat is in pain?": "Signs of pain in cats can be subtle, but may include hiding, loss of appetite, and changes in behavior.",
     };
 
     button.addEventListener('click', () => {
-      const question = input.value.toLowerCase();
+      const question = input.value.toLowerCase().trim();
       if (qa_map[question]) {
         answer.textContent = qa_map[question];
       } else {
